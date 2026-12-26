@@ -6,7 +6,7 @@
 /*   By: jaboulka <jaboulka@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/19 10:10:25 by jaboulka          #+#    #+#             */
-/*   Updated: 2026/12/20 17:45:34 by jaboulka         ###   ########.fr       */
+/*   Updated: 2026/12/26 18:37:12 by jaboulka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -102,8 +102,9 @@ char	*get_next_line(int fd)
 	if (fd < 0 || BUFFER_SIZE <= 0)
 		return (NULL);
 	locker = read_to_nl(fd, locker);
-	if (!locker)
+	if (!locker || !locker[0])
 	{
+		free(locker);
 		locker = NULL;
 		return (NULL);
 	}
