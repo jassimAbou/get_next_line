@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: jaboulka <jaboulka@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/19 10:08:38 by jaboulka          #+#    #+#             */
-/*   Updated: 2026/12/26 17:34:50 by jaboulka         ###   ########.fr       */
+/*   Created: 2026/12/30 09:59:31 by jaboulka          #+#    #+#             */
+/*   Updated: 2026/12/30 11:34:26 by jaboulka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,7 @@
 # include <stdlib.h>
 # include <unistd.h>
 
-char	*get_next_line_bonus(int fd);
+char	*get_next_line(int fd);
 
 /*helpers*/
 

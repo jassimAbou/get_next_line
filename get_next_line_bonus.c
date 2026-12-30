@@ -5,26 +5,12 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: jaboulka <jaboulka@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/26 17:33:24 by jaboulka          #+#    #+#             */
-/*   Updated: 2026/12/26 17:35:15 by jaboulka         ###   ########.fr       */
+/*   Created: 2026/12/30 09:59:22 by jaboulka          #+#    #+#             */
+/*   Updated: 2026/12/30 12:10:36 by jaboulka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "get_next_line.h"
-
-/* ************************************************************************** */
-/*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   get_next_line.c                                    :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: jaboulka <jaboulka@student.1337.ma>        +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/19 10:10:25 by jaboulka          #+#    #+#             */
-/*   Updated: 2026/12/20 17:45:34 by jaboulka         ###   ########.fr       */
-/*                                                                            */
-/* ************************************************************************** */
-
-#include "get_next_line.h"
+#include "get_next_line_bonus.h"
 
 static char	*to_new_locker(char *locker)
 {
@@ -68,7 +54,7 @@ static char	*get_line_in_locker(char *locker)
 	else
 		line = malloc(i + 2);
 	if (!line)
-		return (free(locker), NULL);
+		return (NULL);
 	i = 0;
 	while (locker[i] && locker[i] != '\n')
 	{
@@ -89,7 +75,7 @@ static char	*read_to_nl(int fd, char *locker)
 	char	*temp;
 	ssize_t	i;
 
-	temp = malloc(BUFFER_SIZE + 1);
+	temp = malloc((size_t)BUFFER_SIZE + 1);
 	if (!temp)
 		return (free(locker), NULL);
 	while (!has_newline(locker))
@@ -108,25 +94,27 @@ static char	*read_to_nl(int fd, char *locker)
 	return (locker);
 }
 
-char	*get_next_line_bonus(int fd)
+char	*get_next_line(int fd)
 {
-	static char	*locker;
+	static char	*locker[1024];
 	char		*line;
 
-	if (fd < 0 || BUFFER_SIZE <= 0)
+	if (fd < 0 || fd >= 1024 || BUFFER_SIZE <= 0)
 		return (NULL);
-	locker = read_to_nl(fd, locker);
-	if (!locker)
+	locker[fd] = read_to_nl(fd, locker[fd]);
+	if (!locker[fd] || !locker[fd][0])
 	{
-		locker = NULL;
+		free(locker[fd]);
+		locker[fd] = NULL;
 		return (NULL);
 	}
-	line = get_line_in_locker(locker);
+	line = get_line_in_locker(locker[fd]);
 	if (!line)
 	{
-		locker = NULL;
+		free(locker[fd]);
+		locker[fd] = NULL;
 		return (NULL);
 	}
-	locker = to_new_locker(locker);
+	locker[fd] = to_new_locker(locker[fd]);
 	return (line);
 }

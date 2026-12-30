@@ -6,7 +6,7 @@
 /*   By: jaboulka <jaboulka@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/19 10:10:25 by jaboulka          #+#    #+#             */
-/*   Updated: 2026/12/26 18:37:12 by jaboulka         ###   ########.fr       */
+/*   Updated: 2026/12/30 12:23:19 by jaboulka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,7 +54,7 @@ static char	*get_line_in_locker(char *locker)
 	else
 		line = malloc(i + 2);
 	if (!line)
-		return (free(locker), NULL);
+		return (NULL);
 	i = 0;
 	while (locker[i] && locker[i] != '\n')
 	{
@@ -75,7 +75,7 @@ static char	*read_to_nl(int fd, char *locker)
 	char	*temp;
 	ssize_t	i;
 
-	temp = malloc(BUFFER_SIZE + 1);
+	temp = malloc((size_t)BUFFER_SIZE + 1);
 	if (!temp)
 		return (free(locker), NULL);
 	while (!has_newline(locker))
@@ -111,9 +111,29 @@ char	*get_next_line(int fd)
 	line = get_line_in_locker(locker);
 	if (!line)
 	{
+		free(locker);
 		locker = NULL;
 		return (NULL);
 	}
 	locker = to_new_locker(locker);
 	return (line);
+}
+#include <fcntl.h>
+#include <stdio.h>
+
+int main()
+{
+	int	fd;
+	char	*gnl;
+
+	fd = open("text.txt", O_RDONLY);
+	gnl = get_next_line(fd);
+	while (gnl)
+	{
+		printf("%s", gnl);
+		free(gnl);
+		gnl = get_next_line(fd);
+		
+	}
+	return (0);
 }
