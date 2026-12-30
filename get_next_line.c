@@ -6,7 +6,7 @@
 /*   By: jaboulka <jaboulka@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/19 10:10:25 by jaboulka          #+#    #+#             */
-/*   Updated: 2026/12/30 12:23:19 by jaboulka         ###   ########.fr       */
+/*   Updated: 2026/12/30 14:57:07 by jaboulka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -117,23 +117,4 @@ char	*get_next_line(int fd)
 	}
 	locker = to_new_locker(locker);
 	return (line);
-}
-#include <fcntl.h>
-#include <stdio.h>
-
-int main()
-{
-	int	fd;
-	char	*gnl;
-
-	fd = open("text.txt", O_RDONLY);
-	gnl = get_next_line(fd);
-	while (gnl)
-	{
-		printf("%s", gnl);
-		free(gnl);
-		gnl = get_next_line(fd);
-		
-	}
-	return (0);
 }
